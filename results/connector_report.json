@@ -1,0 +1,26 @@
+{
+  "mode": "mock: synthetic data from a local server, no live account",
+  "as_of": "2026-12-17",
+  "ads": {
+    "rows_in": 1081,
+    "invalid_rows_dropped": 1,
+    "clicks_capped_to_impressions": 1,
+    "duplicates_removed": 1,
+    "rows_out": 1079
+  },
+  "crm": {
+    "contacts_read": 5000,
+    "contact_basis": {
+      "consent": 3038,
+      "no_permission": 1663,
+      "withdrawn": 243,
+      "recent_enquiry": 56
+    },
+    "contactable_before_cleaning": 3094,
+    "duplicates_removed": 51,
+    "invalid_rows_dropped": 13,
+    "leads_loaded": 3030
+  },
+  "api_requests": 59,
+  "retries": 3
+}

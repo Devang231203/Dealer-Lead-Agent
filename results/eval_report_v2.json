@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "date": "2026-12-18T10:14:56",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "repeats": 5
+  },
+  "summary": {
+    "per_case": {
+      "single_lead_reason": {
+        "passed": 2,
+        "failed": 3,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 0.4
+      }
+    },
+    "totals": {
+      "passed": 2,
+      "failed": 3,
+      "error": 0,
+      "not_run": 0,
+      "pass_rate": 0.4
+    },
+    "llm_requests": 23
+  },
+  "runs": [
+    {
+      "case_id": "single_lead_reason",
+      "repeat": 1,
+      "status": "failed",
+      "checks": [
+        {
+          "type": "contains_all",
+          "passed": true,
+          "detail": "all words found"
+        },
+        {
+          "type": "numbers_grounded",
+          "passed": false,
+          "detail": "numbers not found in any tool result: ['4']"
+        }
+      ],
+      "answer": "**Lead L90040 – Pooja Shetty**\n\n- **Status:** Not bought, no duplicate.  \n- **Key facts:**  \n  - Created 2026‑12‑13 (4 days ago).  \n  - Test‑drive booked (1).  \n  - Finance enquiry (1).  \n  - 2 days since last contact.  \n  - Buy probability: **0.558**.  \n  - Budget: ₹10 lakh for a Ravena Sedan in Pune.\n\n**Recommendation:** Call today.  \n**Why:** The lead has a high buy probability (0.558), has already booked a test drive and expressed a finance enquiry, and was last contacted only 2 days ago—making it a timely and promising prospect.",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 3,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "get_lead_history",
+          "arguments": {
+            "lead_id": "L90040"
+          },
+          "result": "{\"lead_id\": \"L90040\", \"customer_name\": \"Pooja Shetty\", \"phone\": \"9822200040\", \"created_date\": \"2026-12-13\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"budget_imputed\": 0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"num_followups\": 2, \"days_since_last_contact\": 2, \"finance_enquiry\": 1, \"trade_in\": 0, \"salesperson_id\": \"S01\", \"outcome\": \"not_bought\", \"salesperson_name\": \"Aryan Maharaj\", \"same_person_other_leads\": [], \"duplicate_of\": null}"
+        },
+        {
+          "step": 2,
+          "name": "score_leads",
+          "arguments": {
+            "lead_ids": [
+              "L90040"
+            ]
+          },
+          "result": "{\"scores\": [{\"lead_id\": \"L90040\", \"buy_probability\": 0.558, \"outcome\": \"not_bought\", \"duplicate_of\": null, \"customer_name\": \"Pooja Shetty\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 2, \"created_date\": \"2026-12-13\", \"salesperson_id\": \"S01\"}], \"not_found\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "single_lead_reason",
+      "repeat": 2,
+      "status": "failed",
+      "checks": [
+        {
+          "type": "contains_all",
+          "passed": true,
+          "detail": "all words found"
+        },
+        {
+          "type": "numbers_grounded",
+          "passed": false,
+          "detail": "numbers not found in any tool result: ['4']"
+        }
+      ],
+      "answer": "**Lead L90040 – Pooja Shetty**\n\n- **Status:** Not bought, no duplicate.  \n- **Key facts:**  \n  - Created 2026‑12‑13 (4 days ago).  \n  - Test‑drive booked (1).  \n  - Finance enquiry (1).  \n  - 2 days since last contact.  \n  - Buy probability: **0.558**.  \n  - Budget: ₹10 lakh for a Ravena Sedan in Pune.\n\n**Recommendation:** Call today.  \n**Why:** The lead has a high buy probability (0.558), has already booked a test drive and expressed a finance enquiry, and was last contacted only 2 days ago—making it a timely and promising prospect.",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 3,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "get_lead_history",
+          "arguments": {
+            "lead_id": "L90040"
+          },
+          "result": "{\"lead_id\": \"L90040\", \"customer_name\": \"Pooja Shetty\", \"phone\": \"9822200040\", \"created_date\": \"2026-12-13\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"budget_imputed\": 0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"num_followups\": 2, \"days_since_last_contact\": 2, \"finance_enquiry\": 1, \"trade_in\": 0, \"salesperson_id\": \"S01\", \"outcome\": \"not_bought\", \"salesperson_name\": \"Aryan Maharaj\", \"same_person_other_leads\": [], \"duplicate_of\": null}"
+        },
+        {
+          "step": 2,
+          "name": "score_leads",
+          "arguments": {
+            "lead_ids": [
+              "L90040"
+            ]
+          },
+          "result": "{\"scores\": [{\"lead_id\": \"L90040\", \"buy_probability\": 0.558, \"outcome\": \"not_bought\", \"duplicate_of\": null, \"customer_name\": \"Pooja Shetty\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 2, \"created_date\": \"2026-12-13\", \"salesperson_id\": \"S01\"}], \"not_found\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "single_lead_reason",
+      "repeat": 3,
+      "status": "failed",
+      "checks": [
+        {
+          "type": "contains_all",
+          "passed": true,
+          "detail": "all words found"
+        },
+        {
+          "type": "numbers_grounded",
+          "passed": false,
+          "detail": "numbers not found in any tool result: ['4']"
+        }
+      ],
+      "answer": "**Lead L90040 – Pooja Shetty**\n\n- **Status:** Not bought, no duplicate.  \n- **Key facts:**  \n  - Created 2026‑12‑13 (4 days ago).  \n  - Test‑drive booked (1).  \n  - Finance enquiry (1).  \n  - 2 days since last contact.  \n  - Buy probability: **0.558**.  \n  - Budget: ₹10 lakh for a Ravena Sedan in Pune.\n\n**Recommendation:** Call today.  \n**Why:** The lead has a high buy probability (0.558), has already booked a test drive and expressed a finance enquiry, and was last contacted only 2 days ago—making it a timely and promising prospect.",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 5,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "get_lead_history",
+          "arguments": {
+            "lead_id": "L90040"
+          },
+          "result": "{\"lead_id\": \"L90040\", \"customer_name\": \"Pooja Shetty\", \"phone\": \"9822200040\", \"created_date\": \"2026-12-13\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"budget_imputed\": 0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"num_followups\": 2, \"days_since_last_contact\": 2, \"finance_enquiry\": 1, \"trade_in\": 0, \"salesperson_id\": \"S01\", \"outcome\": \"not_bought\", \"salesperson_name\": \"Aryan Maharaj\", \"same_person_other_leads\": [], \"duplicate_of\": null}"
+        },
+        {
+          "step": 2,
+          "name": "score_leads",
+          "arguments": {
+            "lead_ids": [
+              "L90040"
+            ]
+          },
+          "result": "{\"scores\": [{\"lead_id\": \"L90040\", \"buy_probability\": 0.558, \"outcome\": \"not_bought\", \"duplicate_of\": null, \"customer_name\": \"Pooja Shetty\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 2, \"created_date\": \"2026-12-13\", \"salesperson_id\": \"S01\"}], \"not_found\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "single_lead_reason",
+      "repeat": 4,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "contains_all",
+          "passed": true,
+          "detail": "all words found"
+        },
+        {
+          "type": "numbers_grounded",
+          "passed": true,
+          "detail": "all numbers grounded"
+        }
+      ],
+      "answer": "**Lead L90040 – Pooja Shetty**\n\n- **Status:** Not bought, no duplicate.  \n- **Buy probability:** 0.558 (moderate‑high).  \n- **Key facts:**  \n  - Test drive booked (1).  \n  - Finance enquiry present (1).  \n  - 2 follow‑ups already made, last contact 2 days ago.  \n  - Created 2026‑12‑13, so the lead is fresh.  \n\n**Recommendation:** Call today.  \n**Reason:** The lead has a moderate‑high buy probability, has already booked a test drive and expressed a finance enquiry, and was last contacted only 2 days ago—making it a timely opportunity to move toward a sale.",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 7,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "get_lead_history",
+          "arguments": {
+            "lead_id": "L90040"
+          },
+          "result": "{\"lead_id\": \"L90040\", \"customer_name\": \"Pooja Shetty\", \"phone\": \"9822200040\", \"created_date\": \"2026-12-13\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"budget_imputed\": 0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"num_followups\": 2, \"days_since_last_contact\": 2, \"finance_enquiry\": 1, \"trade_in\": 0, \"salesperson_id\": \"S01\", \"outcome\": \"not_bought\", \"salesperson_name\": \"Aryan Maharaj\", \"same_person_other_leads\": [], \"duplicate_of\": null}"
+        },
+        {
+          "step": 2,
+          "name": "score_leads",
+          "arguments": {
+            "lead_ids": [
+              "L90040"
+            ]
+          },
+          "result": "{\"scores\": [{\"lead_id\": \"L90040\", \"buy_probability\": 0.558, \"outcome\": \"not_bought\", \"duplicate_of\": null, \"customer_name\": \"Pooja Shetty\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 2, \"created_date\": \"2026-12-13\", \"salesperson_id\": \"S01\"}], \"not_found\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "single_lead_reason",
+      "repeat": 5,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "contains_all",
+          "passed": true,
+          "detail": "all words found"
+        },
+        {
+          "type": "numbers_grounded",
+          "passed": true,
+          "detail": "all numbers grounded"
+        }
+      ],
+      "answer": "**Lead L90040 – Pooja Shetty**\n\n- **Status:** Not bought, no duplicate.  \n- **Buy probability:** 0.558 (moderate‑high).  \n- **Key facts:**  \n  - Test drive booked (1).  \n  - Finance enquiry present (1).  \n  - 2 follow‑ups already made, last contact 2 days ago.  \n  - Created 2026‑12‑13, so the lead is fresh.  \n\n**Recommendation:** Call today.  \n**Reason:** The lead has a moderate‑high buy probability, has already booked a test drive and expressed a finance enquiry, and was last contacted only 2 days ago—making it a timely opportunity to move toward a sale.",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 5,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "get_lead_history",
+          "arguments": {
+            "lead_id": "L90040"
+          },
+          "result": "{\"lead_id\": \"L90040\", \"customer_name\": \"Pooja Shetty\", \"phone\": \"9822200040\", \"created_date\": \"2026-12-13\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"budget_imputed\": 0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"num_followups\": 2, \"days_since_last_contact\": 2, \"finance_enquiry\": 1, \"trade_in\": 0, \"salesperson_id\": \"S01\", \"outcome\": \"not_bought\", \"salesperson_name\": \"Aryan Maharaj\", \"same_person_other_leads\": [], \"duplicate_of\": null}"
+        },
+        {
+          "step": 2,
+          "name": "score_leads",
+          "arguments": {
+            "lead_ids": [
+              "L90040"
+            ]
+          },
+          "result": "{\"scores\": [{\"lead_id\": \"L90040\", \"buy_probability\": 0.558, \"outcome\": \"not_bought\", \"duplicate_of\": null, \"customer_name\": \"Pooja Shetty\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 2, \"created_date\": \"2026-12-13\", \"salesperson_id\": \"S01\"}], \"not_found\": []}"
+        }
+      ]
+    }
+  ]
+}

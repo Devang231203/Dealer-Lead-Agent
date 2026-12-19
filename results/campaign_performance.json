@@ -1,0 +1,84 @@
+{
+  "data": "synthetic sample export (data/sample_ads.csv), not a live ad account",
+  "cleaning": {
+    "rows_in": 1081,
+    "invalid_rows_dropped": 1,
+    "clicks_capped_to_impressions": 1,
+    "duplicates_removed": 1,
+    "rows_out": 1079
+  },
+  "campaigns": [
+    {
+      "campaign_name": "Meta_Retargeting",
+      "source": "meta_ads",
+      "impressions": 1149131,
+      "clicks": 19905,
+      "cost_inr": 83235.69,
+      "attributed_leads": 252.8,
+      "attributed_sales": 13.82,
+      "conversion_pct": 5.5,
+      "cost_per_lead_inr": 329.25,
+      "cost_per_sale_inr": 6021.95
+    },
+    {
+      "campaign_name": "Meta_LeadForm_Hatch",
+      "source": "meta_ads",
+      "impressions": 2890607,
+      "clicks": 26047,
+      "cost_inr": 181368.86,
+      "attributed_leads": 461.3,
+      "attributed_sales": 25.93,
+      "conversion_pct": 5.6,
+      "cost_per_lead_inr": 393.16,
+      "cost_per_sale_inr": 6994.32
+    },
+    {
+      "campaign_name": "GA_Display_Remarketing",
+      "source": "google_ads",
+      "impressions": 2312848,
+      "clicks": 13947,
+      "cost_inr": 124916.11,
+      "attributed_leads": 248.6,
+      "attributed_sales": 13.68,
+      "conversion_pct": 5.5,
+      "cost_per_lead_inr": 502.55,
+      "cost_per_sale_inr": 9133.42
+    },
+    {
+      "campaign_name": "Meta_Reels_SUV",
+      "source": "meta_ads",
+      "impressions": 3851494,
+      "clicks": 19334,
+      "cost_inr": 212102.4,
+      "attributed_leads": 341.9,
+      "attributed_sales": 19.25,
+      "conversion_pct": 5.6,
+      "cost_per_lead_inr": 620.38,
+      "cost_per_sale_inr": 11019.98
+    },
+    {
+      "campaign_name": "GA_Search_Brand",
+      "source": "google_ads",
+      "impressions": 482472,
+      "clicks": 28775,
+      "cost_inr": 512773.28,
+      "attributed_leads": 511.5,
+      "attributed_sales": 28.43,
+      "conversion_pct": 5.6,
+      "cost_per_lead_inr": 1002.58,
+      "cost_per_sale_inr": 18039.1
+    },
+    {
+      "campaign_name": "GA_Search_SUV",
+      "source": "google_ads",
+      "impressions": 769311,
+      "clicks": 26720,
+      "cost_inr": 852353.07,
+      "attributed_leads": 477.0,
+      "attributed_sales": 25.9,
+      "conversion_pct": 5.4,
+      "cost_per_lead_inr": 1786.99,
+      "cost_per_sale_inr": 32912.54
+    }
+  ]
+}

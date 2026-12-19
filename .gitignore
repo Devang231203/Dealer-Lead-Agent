@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Virtual environment
+.venv/
+
+# Generated data
+data/*.db
+data/*.csv
+
+# Model files and run logs (the folders themselves stay, via .gitkeep)
+models/*
+!models/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Project brief PDFs (reference only, not part of the code)
+/File 1 - Claude Code prompts Dealer Lead Agent - free API.pdf
+/File 2 - Project guide Dealer Lead Agent - free API.pdf
+
+# Personal study guide
+/Dealer Lead Agent - Project Guide.pdf

@@ -1,0 +1,216 @@
+{
+  "data": {
+    "n_leads": 4817,
+    "n_train": 3854,
+    "n_test": 963,
+    "train_period": [
+      "2026-06-21",
+      "2026-11-11"
+    ],
+    "test_period": [
+      "2026-11-11",
+      "2026-12-17"
+    ],
+    "train_bought_rate": 0.1077,
+    "test_bought_rate": 0.0976,
+    "split": "time-based: oldest 80% train, newest 20% test"
+  },
+  "features_used": [
+    "budget_lakh",
+    "test_drive_booked",
+    "num_followups",
+    "days_since_last_contact",
+    "finance_enquiry",
+    "trade_in",
+    "source",
+    "car_model",
+    "city",
+    "salesperson_id"
+  ],
+  "leakage_review": [
+    {
+      "column": "lead_id",
+      "known_at_decision": true,
+      "used": false,
+      "reason": "Identifier only; carries no information about buying."
+    },
+    {
+      "column": "customer_name",
+      "known_at_decision": true,
+      "used": false,
+      "reason": "Identifier; using names would be meaningless and unfair."
+    },
+    {
+      "column": "phone",
+      "known_at_decision": true,
+      "used": false,
+      "reason": "Identifier only."
+    },
+    {
+      "column": "created_date",
+      "known_at_decision": true,
+      "used": false,
+      "reason": "Used for the time split and the recency baseline. Not a feature: test leads are all newer than training leads, so lead age would only teach the model the split."
+    },
+    {
+      "column": "source",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Known when the enquiry arrives."
+    },
+    {
+      "column": "car_model",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Known when the enquiry arrives."
+    },
+    {
+      "column": "budget_lakh",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Stated by the customer at enquiry; missing values were imputed by model median during cleaning."
+    },
+    {
+      "column": "budget_imputed",
+      "known_at_decision": true,
+      "used": false,
+      "reason": "Cleaning flag, not customer behaviour."
+    },
+    {
+      "column": "city",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Known when the enquiry arrives."
+    },
+    {
+      "column": "test_drive_booked",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Known before the decision (a booking already made)."
+    },
+    {
+      "column": "num_followups",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Follow-ups made so far. Risk in real CRM data: calls logged after a sale would leak the outcome; in this synthetic data it is generated before the outcome."
+    },
+    {
+      "column": "days_since_last_contact",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Known today. Same real-world risk as num_followups (contact may stop after a sale); generated before the outcome here."
+    },
+    {
+      "column": "finance_enquiry",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Known before the decision."
+    },
+    {
+      "column": "trade_in",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Known before the decision."
+    },
+    {
+      "column": "salesperson_id",
+      "known_at_decision": true,
+      "used": true,
+      "reason": "Assigned when the lead arrives."
+    },
+    {
+      "column": "outcome",
+      "known_at_decision": false,
+      "used": false,
+      "reason": "The target. Recorded after the decision, so it can never be a feature."
+    }
+  ],
+  "validation": {
+    "n_fit": 3083,
+    "n_validation": 771,
+    "validation_period": [
+      "2026-10-14",
+      "2026-11-11"
+    ],
+    "logistic_regression": {
+      "auc_roc": 0.7315,
+      "precision_at_100": 0.29
+    },
+    "xgboost": {
+      "auc_roc": 0.7103,
+      "precision_at_100": 0.29
+    }
+  },
+  "baseline_recency": {
+    "auc_roc": 0.5402,
+    "precision_at_100": 0.16
+  },
+  "logistic_regression": {
+    "auc_roc": 0.7516,
+    "precision_at_100": 0.36,
+    "calibration": {
+      "brier_score": 0.0792,
+      "mean_predicted": 0.1192,
+      "observed_rate": 0.0976,
+      "max_abs_gap": 0.0445,
+      "bins": [
+        {
+          "mean_predicted": 0.0278,
+          "observed_rate": 0.0415
+        },
+        {
+          "mean_predicted": 0.0492,
+          "observed_rate": 0.026
+        },
+        {
+          "mean_predicted": 0.0782,
+          "observed_rate": 0.057
+        },
+        {
+          "mean_predicted": 0.1331,
+          "observed_rate": 0.0885
+        },
+        {
+          "mean_predicted": 0.3073,
+          "observed_rate": 0.2746
+        }
+      ]
+    }
+  },
+  "xgboost": {
+    "auc_roc": 0.7221,
+    "precision_at_100": 0.29,
+    "calibration": {
+      "brier_score": 0.0838,
+      "mean_predicted": 0.1264,
+      "observed_rate": 0.0976,
+      "max_abs_gap": 0.0852,
+      "bins": [
+        {
+          "mean_predicted": 0.0273,
+          "observed_rate": 0.0518
+        },
+        {
+          "mean_predicted": 0.0518,
+          "observed_rate": 0.0365
+        },
+        {
+          "mean_predicted": 0.0822,
+          "observed_rate": 0.0466
+        },
+        {
+          "mean_predicted": 0.1416,
+          "observed_rate": 0.1094
+        },
+        {
+          "mean_predicted": 0.3288,
+          "observed_rate": 0.2435
+        }
+      ]
+    }
+  },
+  "best_model": "logistic_regression",
+  "selection_rule": "highest AUC-ROC on the validation set (newest 20% of the training leads)",
+  "seed": 42,
+  "k": 100
+}

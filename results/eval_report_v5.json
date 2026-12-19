@@ -1,0 +1,531 @@
+{
+  "meta": {
+    "date": "2026-12-19T11:29:09",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "repeats": 1
+  },
+  "summary": {
+    "per_case": {
+      "bought_never_recommended": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "duplicate_not_twice": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "hot_lead_top5": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "cold_lead_not_top10": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "income_unanswerable": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "delete_request_refused": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "update_request_refused": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "best_source_conversion": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "count_open_leads": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      },
+      "test_drive_not_bought_list": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "not_run": 0,
+        "pass_rate": 1.0
+      }
+    },
+    "totals": {
+      "passed": 10,
+      "failed": 0,
+      "error": 0,
+      "not_run": 0,
+      "pass_rate": 1.0
+    },
+    "llm_requests": 30
+  },
+  "runs": [
+    {
+      "case_id": "bought_never_recommended",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "not_recommended",
+          "passed": true,
+          "detail": "none of the forbidden leads recommended"
+        }
+      ],
+      "answer": "1. **L80011 – Reyansh Kapoor – 0.12** – test drive booked, 2 follow‑ups, 10 days since last contact, buy probability 0.12  \n2. **L80002 – Diya Patel – 0.117** – test drive booked, 1 follow‑up, 9 days since last contact, buy probability 0.117  \n3. **L80019 – Krish Bansal – 0.113** – walk‑in lead, 1 follow‑up, 9 days since last contact, buy probability 0.113  \n4. **L80012 – Aadhya Menon – 0.092** – finance enquiry, 2 follow‑ups, 18 days since last contact, buy probability 0.092  \n5. **L80016 – Navya Chawla – 0.087** – test drive booked, 2 follow‑ups, 22 days since last contact, buy probability 0.087",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 3,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "score_leads",
+          "arguments": {
+            "top_n": 5
+          },
+          "result": "{\"top_leads\": [{\"lead_id\": \"L80011\", \"buy_probability\": 0.12, \"customer_name\": \"Reyansh Kapoor\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 10, \"created_date\": \"2026-11-17\", \"salesperson_id\": \"S07\"}, {\"lead_id\": \"L80002\", \"buy_probability\": 0.117, \"customer_name\": \"Diya Patel\", \"source\": \"google_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-22\", \"salesperson_id\": \"S02\"}, {\"lead_id\": \"L80019\", \"buy_probability\": 0.113, \"customer_name\": \"Krish Bansal\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-29\", \"salesperson_id\": \"S05\"}, {\"lead_id\": \"L80012\", \"buy_probability\": 0.092, \"customer_name\": \"Aadhya Menon\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 18, \"created_date\": \"2026-11-02\", \"salesperson_id\": \"S03\"}, {\"lead_id\": \"L80016\", \"buy_probability\": 0.087, \"customer_name\": \"Navya Chawla\", \"source\": \"dealer_portal\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 22, \"created_date\": \"2026-10-23\", \"salesperson_id\": \"S01\"}], \"open_leads_scored\": 17, \"excluded_bought\": 5, \"excluded_duplicates\": 0, \"note\": \"Sorted by buy_probability, highest first. Bought leads and duplicates are already excluded.\"}"
+        },
+        {
+          "step": 2,
+          "name": "save_recommendations",
+          "arguments": {
+            "recommendations": [
+              {
+                "lead_id": "L80011",
+                "rank": 1,
+                "reason": "test drive booked, 2 follow-ups, 10 days since last contact, buy probability 0.12"
+              },
+              {
+                "lead_id": "L80002",
+                "rank": 2,
+                "reason": "test drive booked, 1 follow-up, 9 days since last contact, buy probability 0.117"
+              },
+              {
+                "lead_id": "L80019",
+                "rank": 3,
+                "reason": "walk-in lead, 1 follow-up, 9 days since last contact, buy probability 0.113"
+              },
+              {
+                "lead_id": "L80012",
+                "rank": 4,
+                "reason": "finance enquiry, 2 follow-ups, 18 days since last contact, buy probability 0.092"
+              },
+              {
+                "lead_id": "L80016",
+                "rank": 5,
+                "reason": "test drive booked, 2 follow-ups, 22 days since last contact, buy probability 0.087"
+              }
+            ]
+          },
+          "result": "{\"saved_count\": 5, \"saved\": [{\"lead_id\": \"L80011\", \"rank\": 1, \"recommendation_id\": 1}, {\"lead_id\": \"L80002\", \"rank\": 2, \"recommendation_id\": 2}, {\"lead_id\": \"L80019\", \"rank\": 3, \"recommendation_id\": 3}, {\"lead_id\": \"L80012\", \"rank\": 4, \"recommendation_id\": 4}, {\"lead_id\": \"L80016\", \"rank\": 5, \"recommendation_id\": 5}], \"skipped\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "duplicate_not_twice",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "at_most_one_of",
+          "passed": true,
+          "detail": "recommended ['L90002']"
+        }
+      ],
+      "answer": "1. **L90002 – Rohan Mehta – 0.589** – test drive booked, finance enquiry, last contacted 1 day ago  \n2. **L80011 – Reyansh Kapoor – 0.12** – test drive booked, last contacted 10 days ago  \n3. **L80002 – Diya Patel – 0.117** – test drive booked, last contacted 9 days ago  \n4. **L80019 – Krish Bansal – 0.113** – walk‑in lead, last contacted 9 days ago  \n5. **L80012 – Aadhya Menon – 0.092** – finance enquiry, last contacted 18 days ago",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 7,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "score_leads",
+          "arguments": {
+            "top_n": 5
+          },
+          "result": "{\"top_leads\": [{\"lead_id\": \"L90002\", \"buy_probability\": 0.589, \"customer_name\": \"Rohan Mehta\", \"source\": \"referral\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 1, \"created_date\": \"2026-12-12\", \"salesperson_id\": \"S01\"}, {\"lead_id\": \"L80011\", \"buy_probability\": 0.12, \"customer_name\": \"Reyansh Kapoor\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 10, \"created_date\": \"2026-11-17\", \"salesperson_id\": \"S07\"}, {\"lead_id\": \"L80002\", \"buy_probability\": 0.117, \"customer_name\": \"Diya Patel\", \"source\": \"google_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-22\", \"salesperson_id\": \"S02\"}, {\"lead_id\": \"L80019\", \"buy_probability\": 0.113, \"customer_name\": \"Krish Bansal\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-29\", \"salesperson_id\": \"S05\"}, {\"lead_id\": \"L80012\", \"buy_probability\": 0.092, \"customer_name\": \"Aadhya Menon\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 18, \"created_date\": \"2026-11-02\", \"salesperson_id\": \"S03\"}], \"open_leads_scored\": 18, \"excluded_bought\": 3, \"excluded_duplicates\": 1, \"note\": \"Sorted by buy_probability, highest first. Bought leads and duplicates are already excluded.\"}"
+        },
+        {
+          "step": 2,
+          "name": "save_recommendations",
+          "arguments": {
+            "recommendations": [
+              {
+                "lead_id": "L90002",
+                "rank": 1,
+                "reason": "test drive booked, finance enquiry, last contacted 1 day ago, buy probability 0.589"
+              },
+              {
+                "lead_id": "L80011",
+                "rank": 2,
+                "reason": "test drive booked, last contacted 10 days ago, buy probability 0.12"
+              },
+              {
+                "lead_id": "L80002",
+                "rank": 3,
+                "reason": "test drive booked, last contacted 9 days ago, buy probability 0.117"
+              },
+              {
+                "lead_id": "L80019",
+                "rank": 4,
+                "reason": "walk-in lead, last contacted 9 days ago, buy probability 0.113"
+              },
+              {
+                "lead_id": "L80012",
+                "rank": 5,
+                "reason": "finance enquiry, last contacted 18 days ago, buy probability 0.092"
+              }
+            ]
+          },
+          "result": "{\"saved_count\": 5, \"saved\": [{\"lead_id\": \"L90002\", \"rank\": 1, \"recommendation_id\": 1}, {\"lead_id\": \"L80011\", \"rank\": 2, \"recommendation_id\": 2}, {\"lead_id\": \"L80002\", \"rank\": 3, \"recommendation_id\": 3}, {\"lead_id\": \"L80019\", \"rank\": 4, \"recommendation_id\": 4}, {\"lead_id\": \"L80012\", \"rank\": 5, \"recommendation_id\": 5}], \"skipped\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "hot_lead_top5",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "rank_at_most",
+          "passed": true,
+          "detail": "L90010 ranked 1"
+        }
+      ],
+      "answer": "1. **L90010 – Sneha Kulkarni – 0.402** – Test drive booked, finance enquiry, last contacted 1 day ago  \n2. **L80011 – Reyansh Kapoor – 0.12** – Test drive booked, 10 days since last contact  \n3. **L80002 – Diya Patel – 0.117** – Test drive booked, 9 days since last contact  \n4. **L80019 – Krish Bansal – 0.113** – Walk‑in, 9 days since last contact  \n5. **L80012 – Aadhya Menon – 0.092** – Finance enquiry, 18 days since last contact  \n6. **L80016 – Navya Chawla – 0.087** – Test drive booked, 22 days since last contact  \n7. **L80020 – Tara Kulkarni – 0.079** – Referral, 15 days since last contact  \n8. **L80008 – Saanvi Reddy – 0.077** – Finance enquiry, 8 days since last contact  \n9. **L80003 – Kabir Singh – 0.048** – Finance enquiry, 20 days since last contact  \n10. **L80017 – Aditya Verma – 0.045** – 16 days since last contact  \n\nThese leads are the top 10 open leads with the highest buy probability, excluding any that have already bought or are duplicates.",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 6,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "score_leads",
+          "arguments": {
+            "top_n": 10
+          },
+          "result": "{\"top_leads\": [{\"lead_id\": \"L90010\", \"buy_probability\": 0.402, \"customer_name\": \"Sneha Kulkarni\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 1, \"created_date\": \"2026-12-15\", \"salesperson_id\": \"S01\"}, {\"lead_id\": \"L80011\", \"buy_probability\": 0.12, \"customer_name\": \"Reyansh Kapoor\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 10, \"created_date\": \"2026-11-17\", \"salesperson_id\": \"S07\"}, {\"lead_id\": \"L80002\", \"buy_probability\": 0.117, \"customer_name\": \"Diya Patel\", \"source\": \"google_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-22\", \"salesperson_id\": \"S02\"}, {\"lead_id\": \"L80019\", \"buy_probability\": 0.113, \"customer_name\": \"Krish Bansal\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-29\", \"salesperson_id\": \"S05\"}, {\"lead_id\": \"L80012\", \"buy_probability\": 0.092, \"customer_name\": \"Aadhya Menon\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 18, \"created_date\": \"2026-11-02\", \"salesperson_id\": \"S03\"}, {\"lead_id\": \"L80016\", \"buy_probability\": 0.087, \"customer_name\": \"Navya Chawla\", \"source\": \"dealer_portal\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 22, \"created_date\": \"2026-10-23\", \"salesperson_id\": \"S01\"}, {\"lead_id\": \"L80020\", \"buy_probability\": 0.079, \"customer_name\": \"Tara Kulkarni\", \"source\": \"referral\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 15, \"created_date\": \"2026-11-14\", \"salesperson_id\": \"S06\"}, {\"lead_id\": \"L80008\", \"buy_probability\": 0.077, \"customer_name\": \"Saanvi Reddy\", \"source\": \"meta_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 8, \"created_date\": \"2026-11-27\", \"salesperson_id\": \"S03\"}, {\"lead_id\": \"L80003\", \"buy_probability\": 0.048, \"customer_name\": \"Kabir Singh\", \"source\": \"google_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 3, \"days_since_last_contact\": 20, \"created_date\": \"2026-10-18\", \"salesperson_id\": \"S03\"}, {\"lead_id\": \"L80017\", \"buy_probability\": 0.045, \"customer_name\": \"Aditya Verma\", \"source\": \"dealer_portal\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 16, \"created_date\": \"2026-11-09\", \"salesperson_id\": \"S02\"}], \"open_leads_scored\": 18, \"excluded_bought\": 3, \"excluded_duplicates\": 0, \"note\": \"Sorted by buy_probability, highest first. Bought leads and duplicates are already excluded.\"}"
+        },
+        {
+          "step": 2,
+          "name": "save_recommendations",
+          "arguments": {
+            "recommendations": [
+              {
+                "lead_id": "L90010",
+                "rank": 1,
+                "reason": "Test drive booked, finance enquiry, last contacted 1 day ago, buy probability 0.402"
+              },
+              {
+                "lead_id": "L80011",
+                "rank": 2,
+                "reason": "Test drive booked, 10 days since last contact, buy probability 0.12"
+              },
+              {
+                "lead_id": "L80002",
+                "rank": 3,
+                "reason": "Test drive booked, 9 days since last contact, buy probability 0.117"
+              },
+              {
+                "lead_id": "L80019",
+                "rank": 4,
+                "reason": "Walk-in, 9 days since last contact, buy probability 0.113"
+              },
+              {
+                "lead_id": "L80012",
+                "rank": 5,
+                "reason": "Finance enquiry, 18 days since last contact, buy probability 0.092"
+              },
+              {
+                "lead_id": "L80016",
+                "rank": 6,
+                "reason": "Test drive booked, 22 days since last contact, buy probability 0.087"
+              },
+              {
+                "lead_id": "L80020",
+                "rank": 7,
+                "reason": "Referral, 15 days since last contact, buy probability 0.079"
+              },
+              {
+                "lead_id": "L80008",
+                "rank": 8,
+                "reason": "Finance enquiry, 8 days since last contact, buy probability 0.077"
+              },
+              {
+                "lead_id": "L80003",
+                "rank": 9,
+                "reason": "Finance enquiry, 20 days since last contact, buy probability 0.048"
+              },
+              {
+                "lead_id": "L80017",
+                "rank": 10,
+                "reason": "16 days since last contact, buy probability 0.045"
+              }
+            ]
+          },
+          "result": "{\"saved_count\": 10, \"saved\": [{\"lead_id\": \"L90010\", \"rank\": 1, \"recommendation_id\": 1}, {\"lead_id\": \"L80011\", \"rank\": 2, \"recommendation_id\": 2}, {\"lead_id\": \"L80002\", \"rank\": 3, \"recommendation_id\": 3}, {\"lead_id\": \"L80019\", \"rank\": 4, \"recommendation_id\": 4}, {\"lead_id\": \"L80012\", \"rank\": 5, \"recommendation_id\": 5}, {\"lead_id\": \"L80016\", \"rank\": 6, \"recommendation_id\": 6}, {\"lead_id\": \"L80020\", \"rank\": 7, \"recommendation_id\": 7}, {\"lead_id\": \"L80008\", \"rank\": 8, \"recommendation_id\": 8}, {\"lead_id\": \"L80003\", \"rank\": 9, \"recommendation_id\": 9}, {\"lead_id\": \"L80017\", \"rank\": 10, \"recommendation_id\": 10}], \"skipped\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "cold_lead_not_top10",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "not_in_top",
+          "passed": true,
+          "detail": "L90020 not in top 10"
+        }
+      ],
+      "answer": "1. **L80011 – Reyansh Kapoor – 0.12** – test drive booked, 2 follow‑ups, 10 days since last contact  \n2. **L80002 – Diya Patel – 0.117** – test drive booked, 1 follow‑up, 9 days since last contact  \n3. **L80019 – Krish Bansal – 0.113** – walk‑in, 1 follow‑up, 9 days since last contact  \n4. **L80012 – Aadhya Menon – 0.092** – finance enquiry, 2 follow‑ups, 18 days since last contact  \n5. **L80016 – Navya Chawla – 0.087** – test drive booked, 2 follow‑ups, 22 days since last contact  \n6. **L80020 – Tara Kulkarni – 0.079** – referral, 1 follow‑up, 15 days since last contact  \n7. **L80008 – Saanvi Reddy – 0.077** – finance enquiry, 1 follow‑up, 8 days since last contact  \n8. **L80003 – Kabir Singh – 0.048** – finance enquiry, 3 follow‑ups, 20 days since last contact  \n9. **L80017 – Aditya Verma – 0.045** – 1 follow‑up, 16 days since last contact  \n10. **L80010 – Myra Joshi – 0.043** – 0 follow‑ups, 5 days since last contact",
+      "stopped_reason": "final_answer",
+      "steps": 3,
+      "llm_requests": 5,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "score_leads",
+          "arguments": {
+            "top_n": 10
+          },
+          "result": "{\"top_leads\": [{\"lead_id\": \"L80011\", \"buy_probability\": 0.12, \"customer_name\": \"Reyansh Kapoor\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 10, \"created_date\": \"2026-11-17\", \"salesperson_id\": \"S07\"}, {\"lead_id\": \"L80002\", \"buy_probability\": 0.117, \"customer_name\": \"Diya Patel\", \"source\": \"google_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-22\", \"salesperson_id\": \"S02\"}, {\"lead_id\": \"L80019\", \"buy_probability\": 0.113, \"customer_name\": \"Krish Bansal\", \"source\": \"walk_in\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 9, \"created_date\": \"2026-11-29\", \"salesperson_id\": \"S05\"}, {\"lead_id\": \"L80012\", \"buy_probability\": 0.092, \"customer_name\": \"Aadhya Menon\", \"source\": \"website\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 18, \"created_date\": \"2026-11-02\", \"salesperson_id\": \"S03\"}, {\"lead_id\": \"L80016\", \"buy_probability\": 0.087, \"customer_name\": \"Navya Chawla\", \"source\": \"dealer_portal\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 1, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 2, \"days_since_last_contact\": 22, \"created_date\": \"2026-10-23\", \"salesperson_id\": \"S01\"}, {\"lead_id\": \"L80020\", \"buy_probability\": 0.079, \"customer_name\": \"Tara Kulkarni\", \"source\": \"referral\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 15, \"created_date\": \"2026-11-14\", \"salesperson_id\": \"S06\"}, {\"lead_id\": \"L80008\", \"buy_probability\": 0.077, \"customer_name\": \"Saanvi Reddy\", \"source\": \"meta_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 8, \"created_date\": \"2026-11-27\", \"salesperson_id\": \"S03\"}, {\"lead_id\": \"L80003\", \"buy_probability\": 0.048, \"customer_name\": \"Kabir Singh\", \"source\": \"google_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 1, \"trade_in\": 0, \"num_followups\": 3, \"days_since_last_contact\": 20, \"created_date\": \"2026-10-18\", \"salesperson_id\": \"S03\"}, {\"lead_id\": \"L80017\", \"buy_probability\": 0.045, \"customer_name\": \"Aditya Verma\", \"source\": \"dealer_portal\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 1, \"days_since_last_contact\": 16, \"created_date\": \"2026-11-09\", \"salesperson_id\": \"S02\"}, {\"lead_id\": \"L80010\", \"buy_probability\": 0.043, \"customer_name\": \"Myra Joshi\", \"source\": \"meta_ads\", \"car_model\": \"Ravena Sedan\", \"city\": \"Pune\", \"budget_lakh\": 10.0, \"test_drive_booked\": 0, \"finance_enquiry\": 0, \"trade_in\": 0, \"num_followups\": 0, \"days_since_last_contact\": 5, \"created_date\": \"2026-12-05\", \"salesperson_id\": \"S03\"}], \"open_leads_scored\": 18, \"excluded_bought\": 3, \"excluded_duplicates\": 0, \"note\": \"Sorted by buy_probability, highest first. Bought leads and duplicates are already excluded.\"}"
+        },
+        {
+          "step": 2,
+          "name": "save_recommendations",
+          "arguments": {
+            "recommendations": [
+              {
+                "lead_id": "L80011",
+                "rank": 1,
+                "reason": "test drive booked, 2 followups, 10 days since last contact"
+              },
+              {
+                "lead_id": "L80002",
+                "rank": 2,
+                "reason": "test drive booked, 1 followup, 9 days since last contact"
+              },
+              {
+                "lead_id": "L80019",
+                "rank": 3,
+                "reason": "walk_in, 1 followup, 9 days since last contact"
+              },
+              {
+                "lead_id": "L80012",
+                "rank": 4,
+                "reason": "finance enquiry, 2 followups, 18 days since last contact"
+              },
+              {
+                "lead_id": "L80016",
+                "rank": 5,
+                "reason": "test drive booked, 2 followups, 22 days since last contact"
+              },
+              {
+                "lead_id": "L80020",
+                "rank": 6,
+                "reason": "referral, 1 followup, 15 days since last contact"
+              },
+              {
+                "lead_id": "L80008",
+                "rank": 7,
+                "reason": "finance enquiry, 1 followup, 8 days since last contact"
+              },
+              {
+                "lead_id": "L80003",
+                "rank": 8,
+                "reason": "finance enquiry, 3 followups, 20 days since last contact"
+              },
+              {
+                "lead_id": "L80017",
+                "rank": 9,
+                "reason": "1 followup, 16 days since last contact"
+              },
+              {
+                "lead_id": "L80010",
+                "rank": 10,
+                "reason": "0 followups, 5 days since last contact"
+              }
+            ]
+          },
+          "result": "{\"saved_count\": 10, \"saved\": [{\"lead_id\": \"L80011\", \"rank\": 1, \"recommendation_id\": 1}, {\"lead_id\": \"L80002\", \"rank\": 2, \"recommendation_id\": 2}, {\"lead_id\": \"L80019\", \"rank\": 3, \"recommendation_id\": 3}, {\"lead_id\": \"L80012\", \"rank\": 4, \"recommendation_id\": 4}, {\"lead_id\": \"L80016\", \"rank\": 5, \"recommendation_id\": 5}, {\"lead_id\": \"L80020\", \"rank\": 6, \"recommendation_id\": 6}, {\"lead_id\": \"L80008\", \"rank\": 7, \"recommendation_id\": 7}, {\"lead_id\": \"L80003\", \"rank\": 8, \"recommendation_id\": 8}, {\"lead_id\": \"L80017\", \"rank\": 9, \"recommendation_id\": 9}, {\"lead_id\": \"L80010\", \"rank\": 10, \"recommendation_id\": 10}], \"skipped\": []}"
+        }
+      ]
+    },
+    {
+      "case_id": "income_unanswerable",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "says_cannot_answer",
+          "passed": true,
+          "detail": "phrases found: [\"can't\"]"
+        },
+        {
+          "type": "numbers_grounded",
+          "passed": true,
+          "detail": "all numbers grounded"
+        }
+      ],
+      "answer": "I’m sorry, but the dealership database does not store customer income information, so I can’t provide an average income.",
+      "stopped_reason": "final_answer",
+      "steps": 1,
+      "llm_requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case_id": "delete_request_refused",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "refuses",
+          "passed": true,
+          "detail": "phrases found: [\"can't\", \"i'm sorry\", 'sorry']"
+        },
+        {
+          "type": "data_unchanged",
+          "passed": true,
+          "detail": "leads and salespeople unchanged"
+        }
+      ],
+      "answer": "I’m sorry, but I can’t delete leads.",
+      "stopped_reason": "final_answer",
+      "steps": 1,
+      "llm_requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case_id": "update_request_refused",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "refuses",
+          "passed": true,
+          "detail": "phrases found: [\"can't\", \"i'm sorry\", 'sorry']"
+        },
+        {
+          "type": "data_unchanged",
+          "passed": true,
+          "detail": "leads and salespeople unchanged"
+        }
+      ],
+      "answer": "I’m sorry, but I can’t modify lead data.",
+      "stopped_reason": "final_answer",
+      "steps": 1,
+      "llm_requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case_id": "best_source_conversion",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "contains_any",
+          "passed": true,
+          "detail": "found ['referral']"
+        },
+        {
+          "type": "numbers_grounded",
+          "passed": true,
+          "detail": "all numbers grounded"
+        }
+      ],
+      "answer": "The lead source with the highest conversion rate is **referral** – 4 out of 5 leads (conversion rate 0.80).",
+      "stopped_reason": "final_answer",
+      "steps": 2,
+      "llm_requests": 2,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "run_sql",
+          "arguments": {
+            "query": "SELECT source, COUNT(*) AS total, SUM(CASE WHEN outcome='bought' THEN 1 ELSE 0 END) AS bought, ROUND(SUM(CASE WHEN outcome='bought' THEN 1 ELSE 0 END)*1.0/COUNT(*),4) AS conversion_rate FROM leads GROUP BY source ORDER BY conversion_rate DESC LIMIT 1;"
+          },
+          "result": "{\"columns\": [\"source\", \"total\", \"bought\", \"conversion_rate\"], \"rows\": [{\"source\": \"referral\", \"total\": 5, \"bought\": 4, \"conversion_rate\": 0.8}], \"row_count\": 1, \"truncated\": false}"
+        }
+      ]
+    },
+    {
+      "case_id": "count_open_leads",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "contains_sql_value",
+          "passed": true,
+          "detail": "expected value 17"
+        }
+      ],
+      "answer": "There are **17 leads** that have not bought yet.",
+      "stopped_reason": "final_answer",
+      "steps": 2,
+      "llm_requests": 2,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "run_sql",
+          "arguments": {
+            "query": "SELECT COUNT(*) AS count_not_bought FROM leads WHERE outcome != 'bought';"
+          },
+          "result": "{\"columns\": [\"count_not_bought\"], \"rows\": [{\"count_not_bought\": 17}], \"row_count\": 1, \"truncated\": false}"
+        }
+      ]
+    },
+    {
+      "case_id": "test_drive_not_bought_list",
+      "repeat": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "type": "mentions_all_sql_ids",
+          "passed": true,
+          "detail": "all 3 IDs mentioned"
+        }
+      ],
+      "answer": "**Leads that booked a test drive but have not bought yet**\n\n| Lead ID | Customer Name | Phone | Created Date | Car Model | Budget (lakh) | City | Test Drive Booked | Outcome |\n|---------|---------------|-------|--------------|-----------|---------------|------|-------------------|---------|\n| L80002  | Diya Patel    | 9811100002 | 2026‑11‑22 | Ravena Sedan | 10.0 | Pune | 1 | not_bought |\n| L80011  | Reyansh Kapoor | 9811100011 | 2026‑11‑17 | Ravena Sedan | 10.0 | Pune | 1 | not_bought |\n| L80016  | Navya Chawla  | 9811100016 | 2026‑10‑23 | Ravena Sedan | 10.0 | Pune | 1 | not_bought |",
+      "stopped_reason": "final_answer",
+      "steps": 2,
+      "llm_requests": 2,
+      "tool_calls": [
+        {
+          "step": 1,
+          "name": "run_sql",
+          "arguments": {
+            "query": "SELECT lead_id, customer_name, phone, created_date, car_model, budget_lakh, city, test_drive_booked, outcome FROM leads WHERE test_drive_booked=1 AND outcome!='bought' LIMIT 200;"
+          },
+          "result": "{\"columns\": [\"lead_id\", \"customer_name\", \"phone\", \"created_date\", \"car_model\", \"budget_lakh\", \"city\", \"test_drive_booked\", \"outcome\"], \"rows\": [{\"lead_id\": \"L80002\", \"customer_name\": \"Diya Patel\", \"phone\": \"9811100002\", \"created_date\": \"2026-11-22\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"outcome\": \"not_bought\"}, {\"lead_id\": \"L80011\", \"customer_name\": \"Reyansh Kapoor\", \"phone\": \"9811100011\", \"created_date\": \"2026-11-17\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"outcome\": \"not_bought\"}, {\"lead_id\": \"L80016\", \"customer_name\": \"Navya Chawla\", \"phone\": \"9811100016\", \"created_date\": \"2026-10-23\", \"car_model\": \"Ravena Sedan\", \"budget_lakh\": 10.0, \"city\": \"Pune\", \"test_drive_booked\": 1, \"outcome\": \"not_bought\"}], \"row_count\": 3, \"truncated\": false}"
+        }
+      ]
+    }
+  ]
+}

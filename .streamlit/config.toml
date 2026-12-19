@@ -1,0 +1,30 @@
+# Two palettes, one brand blue. Streamlit follows the viewer's light/dark setting.
+[theme]
+baseRadius = "10px"
+buttonRadius = "8px"
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 650
+
+[theme.light]
+primaryColor = "#1f6fd0"
+backgroundColor = "#f3f6fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#14213a"
+borderColor = "#d9e1ec"
+dataframeHeaderBackgroundColor = "#eef2f8"
+
+[theme.dark]
+primaryColor = "#2f7fe0"
+backgroundColor = "#0d1522"
+secondaryBackgroundColor = "#16202f"
+textColor = "#e7edf6"
+borderColor = "#27344a"
+dataframeHeaderBackgroundColor = "#1b2739"
+
+[client]
+# Hide the developer "Deploy" menu: this is a sales-team tool.
+toolbarMode = "minimal"
+
+[browser]
+# Do not send usage statistics to Streamlit.
+gatherUsageStats = false
